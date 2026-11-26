@@ -11,10 +11,9 @@ Trigger phrase: "compile a BMC module"
 
 Compile one `BMC\Modules\<module>` solution through the repository's
 `BMC\.vscode\BmcModuleTask.ps1`, not by calling MSBuild directly. This
-runs MSBuild `Clean` then `Rebuild` (not an incremental `Build`; the
-core pre-build step deletes `objs.txt`, so an incremental build fails at link)
-on the projects selected by that solution configuration; it does not
-run tests.
+runs an incremental MSBuild `Build` (`/t:Build`, no clean first except
+`A35_Release`) on the projects selected by that solution configuration;
+it does not run tests.
 
 ## Assistant workflow
 
@@ -48,6 +47,12 @@ run tests.
    under their `core_*\Release` directories. Check `git status --short`
    again to identify any generated tracked changes. Report failures and
    missing outputs, without claiming success or retrying silently.
+5. Classify `objs.txt` output with this table:
+
+   | Output | Meaning | Action |
+   | --- | --- | --- |
+   | `Could Not Find ...\core_*\objs.txt` | The core pre-build `del objs.txt` found no file; `del` still returns 0. Passing builds print it. | Ignore it; judge the build by step 4. |
+   | Core link `error: @...objs.txt: No such file or directory`, then `MSB3073 ... exited with code 1` | Incremental build where no source of that core recompiled (for example, host-only edits): nothing regenerated the `objs.txt` the pre-build step deleted. Exit status is nonzero; that core's `.elf`/`.bin` is missing or stale. | Report the build as failed. Rerunning the same build fails the same way. With explicit approval, run `-Action ClearArtifacts` for this module only (see `local-clearing-bmc-module-artifacts`; keep `.vs`), then rerun this build once. |
 
 ## Manual bash workflow
 

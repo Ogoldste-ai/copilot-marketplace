@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
 Artifact-clearing utilities for BMC module build automation.
-Self-contained; shared helpers are intentionally duplicated in BmcModuleUtilities_buildall.ps1.
+Self-contained; shared helpers are intentionally duplicated from the repository's BMC\.vscode\BmcModuleUtilities.ps1.
 #>
 
 Set-StrictMode -Version 2.0

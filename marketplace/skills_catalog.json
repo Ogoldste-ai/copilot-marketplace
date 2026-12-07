@@ -20,11 +20,11 @@
       "id": "shared-skill-outlook-mcp",
       "name": "Outlook MCP",
       "trigger": "outlook mcp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "plugins/shared-skill-outlook-mcp/skills/shared-skill-outlook-mcp/SKILL.md",
       "type": "skill",
       "status": "published",
-      "owner": "Oren Goldstein"
+      "owner": "Nuvoton Copilot Marketplace"
     },
     {
       "id": "shared-skill-teams-mcp",
